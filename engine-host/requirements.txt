@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+shapely
+ezdxf
+matplotlib
+numpy
+reportlab
+highspy
+pillow
+PuLP
+argon2-cffi
+cryptography

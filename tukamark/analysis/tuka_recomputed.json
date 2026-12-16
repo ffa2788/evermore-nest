@@ -1,0 +1,28 @@
+{
+ "72": {
+  "width_in": 72,
+  "pieces": 56,
+  "piece_area_in2": 23506.846493989862,
+  "piece_x_extent_in": 367.87696850393706,
+  "piece_y_extent_in": 71.99803149606299,
+  "tuka_reported_length_in": 367.903,
+  "tuka_reported_eff": 89.03,
+  "eff_recomputed_with_reported_length": 88.74186377474294,
+  "eff_recomputed_with_extent": 88.74814327488906,
+  "implied_tuka_area_in2": 23583.170944800004,
+  "area_gap_pct": -0.32363947574646224
+ },
+ "70": {
+  "width_in": 70,
+  "pieces": 56,
+  "piece_area_in2": 23508.745323834402,
+  "piece_x_extent_in": 377.59153543307093,
+  "piece_y_extent_in": 70.00098425196852,
+  "tuka_reported_length_in": 377.618,
+  "tuka_reported_eff": 89.21,
+  "eff_recomputed_with_reported_length": 88.9362315652114,
+  "eff_recomputed_with_extent": 88.94246491165012,
+  "implied_tuka_area_in2": 23581.111245999997,
+  "area_gap_pct": -0.3068808819510993
+ }
+}

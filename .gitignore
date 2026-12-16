@@ -1,0 +1,10 @@
+secrets/
+.env*
+node_modules/
+dist/
+target/
+__pycache__/
+*.log
+.venv/
+app/data/jobs/
+.vercel/

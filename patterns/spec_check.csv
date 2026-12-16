@@ -1,0 +1,241 @@
+size,code,desc,spec_in,drafted_in,diff_in
+XS,H2,HPS length,27.0,27.0,0.0
+XS,C1,"Chest 1in below armhole (flat, = front panel width)",17.5,17.5,0.0
+XS,S1,Sweep straight across (flat),17.5,17.5,0.0
+XS,S12,Shoulder slope,1.625,1.625,0.0
+XS,A2,Across shoulder,16.25,16.25,0.0
+XS,A3,Front cross 5in from HPS,15.25,15.25,0.0
+XS,A5,Back cross 5in from HPS,15.25,15.25,0.0
+XS,A7,Armhole straight,8.75,8.75,-0.0
+XS,N2,Neck width,5.75,5.75,0.0
+XS,N4,Front neck drop,4.125,4.125,0.0
+XS,N6,Back neck drop,0.75,0.75,0.0
+XS,S3,Sleeve length from shoulder seam,7.125,7.125,0.0
+XS,U1,Underarm seam,3.5,3.5,0.0
+XS,S6,Sleeve opening (half),6.0,6.0007,0.0007
+XS,CAP,Sleeve cap half vs armhole seam (ease),9.4179,9.4179,-0.0
+XS,FRONT_CUTLEN,cut length - SA(top) - hem = finished length,27.0,27.0,0.0
+XS,FRONT_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3716,-0.0034
+XS,FRONT_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+XS,BACK_CUTLEN,cut length - SA(top) - hem = finished length,27.0,27.0,0.0
+XS,BACK_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3716,-0.0034
+XS,BACK_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+XS,SLEEVE_CUTLEN,cut length - SA(top) - hem = finished length,7.125,7.125,0.0
+XS,SLEEVE_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3701,-0.0049
+XS,SLEEVE_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+S,H2,HPS length,28.0,28.0,0.0
+S,C1,"Chest 1in below armhole (flat, = front panel width)",19.0,19.0,0.0
+S,S1,Sweep straight across (flat),19.0,19.0,0.0
+S,S12,Shoulder slope,1.625,1.625,0.0
+S,A2,Across shoulder,17.25,17.25,0.0
+S,A3,Front cross 5in from HPS,16.25,16.25,0.0
+S,A5,Back cross 5in from HPS,16.25,16.25,0.0
+S,A7,Armhole straight,9.25,9.25,0.0
+S,N2,Neck width,6.0,6.0,0.0
+S,N4,Front neck drop,4.25,4.25,0.0
+S,N6,Back neck drop,0.75,0.75,0.0
+S,S3,Sleeve length from shoulder seam,7.625,7.625,0.0
+S,U1,Underarm seam,3.875,3.875,0.0
+S,S6,Sleeve opening (half),6.25,6.2507,0.0007
+S,CAP,Sleeve cap half vs armhole seam (ease),9.9859,9.9859,-0.0
+S,FRONT_CUTLEN,cut length - SA(top) - hem = finished length,28.0,28.0,0.0
+S,FRONT_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3723,-0.0027
+S,FRONT_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+S,BACK_CUTLEN,cut length - SA(top) - hem = finished length,28.0,28.0,0.0
+S,BACK_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3723,-0.0027
+S,BACK_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+S,SLEEVE_CUTLEN,cut length - SA(top) - hem = finished length,7.625,7.625,0.0
+S,SLEEVE_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3703,-0.0047
+S,SLEEVE_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+M,H2,HPS length,29.0,29.0,0.0
+M,C1,"Chest 1in below armhole (flat, = front panel width)",20.5,20.5,0.0
+M,S1,Sweep straight across (flat),20.5,20.5,0.0
+M,S12,Shoulder slope,1.625,1.625,0.0
+M,A2,Across shoulder,18.25,18.25,0.0
+M,A3,Front cross 5in from HPS,17.25,17.25,0.0
+M,A5,Back cross 5in from HPS,17.25,17.25,0.0
+M,A7,Armhole straight,9.75,9.75,0.0
+M,N2,Neck width,6.25,6.25,0.0
+M,N4,Front neck drop,4.375,4.375,0.0
+M,N6,Back neck drop,0.75,0.75,0.0
+M,S3,Sleeve length from shoulder seam,8.125,8.125,0.0
+M,U1,Underarm seam,4.25,4.25,0.0
+M,S6,Sleeve opening (half),6.5,6.5007,0.0007
+M,CAP,Sleeve cap half vs armhole seam (ease),10.5528,10.5528,-0.0
+M,FRONT_CUTLEN,cut length - SA(top) - hem = finished length,29.0,29.0,0.0
+M,FRONT_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3739,-0.0011
+M,FRONT_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+M,BACK_CUTLEN,cut length - SA(top) - hem = finished length,29.0,29.0,0.0
+M,BACK_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3739,-0.0011
+M,BACK_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+M,SLEEVE_CUTLEN,cut length - SA(top) - hem = finished length,8.125,8.125,0.0
+M,SLEEVE_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3701,-0.0049
+M,SLEEVE_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+L,H2,HPS length,30.0,30.0,0.0
+L,C1,"Chest 1in below armhole (flat, = front panel width)",22.0,22.0,0.0
+L,S1,Sweep straight across (flat),22.0,22.0,0.0
+L,S12,Shoulder slope,1.625,1.625,0.0
+L,A2,Across shoulder,19.25,19.25,0.0
+L,A3,Front cross 5in from HPS,18.25,18.25,0.0
+L,A5,Back cross 5in from HPS,18.25,18.25,0.0
+L,A7,Armhole straight,10.25,10.25,0.0
+L,N2,Neck width,6.5,6.5,0.0
+L,N4,Front neck drop,4.5,4.5,0.0
+L,N6,Back neck drop,0.75,0.75,0.0
+L,S3,Sleeve length from shoulder seam,8.625,8.625,0.0
+L,U1,Underarm seam,4.625,4.625,0.0
+L,S6,Sleeve opening (half),6.75,6.7507,0.0007
+L,CAP,Sleeve cap half vs armhole seam (ease),11.1185,11.1185,0.0
+L,FRONT_CUTLEN,cut length - SA(top) - hem = finished length,30.0,30.0,0.0
+L,FRONT_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3701,-0.0049
+L,FRONT_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+L,BACK_CUTLEN,cut length - SA(top) - hem = finished length,30.0,30.0,0.0
+L,BACK_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3701,-0.0049
+L,BACK_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+L,SLEEVE_CUTLEN,cut length - SA(top) - hem = finished length,8.625,8.625,0.0
+L,SLEEVE_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.371,-0.004
+L,SLEEVE_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+XL,H2,HPS length,31.0,31.0,0.0
+XL,C1,"Chest 1in below armhole (flat, = front panel width)",24.0,24.0,0.0
+XL,S1,Sweep straight across (flat),24.0,24.0,0.0
+XL,S12,Shoulder slope,1.625,1.625,0.0
+XL,A2,Across shoulder,20.75,20.75,0.0
+XL,A3,Front cross 5in from HPS,19.75,19.75,0.0
+XL,A5,Back cross 5in from HPS,19.75,19.75,0.0
+XL,A7,Armhole straight,10.75,10.75,0.0
+XL,N2,Neck width,6.75,6.75,0.0
+XL,N4,Front neck drop,4.625,4.625,0.0
+XL,N6,Back neck drop,0.75,0.75,0.0
+XL,S3,Sleeve length from shoulder seam,9.125,9.125,0.0
+XL,U1,Underarm seam,5.0,5.0,0.0
+XL,S6,Sleeve opening (half),7.0,7.0007,0.0007
+XL,CAP,Sleeve cap half vs armhole seam (ease),11.6825,11.6825,-0.0
+XL,FRONT_CUTLEN,cut length - SA(top) - hem = finished length,31.0,31.0,0.0
+XL,FRONT_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3722,-0.0028
+XL,FRONT_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+XL,BACK_CUTLEN,cut length - SA(top) - hem = finished length,31.0,31.0,0.0
+XL,BACK_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3723,-0.0027
+XL,BACK_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+XL,SLEEVE_CUTLEN,cut length - SA(top) - hem = finished length,9.125,9.125,0.0
+XL,SLEEVE_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3708,-0.0042
+XL,SLEEVE_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+2XL,H2,HPS length,32.0,32.0,0.0
+2XL,C1,"Chest 1in below armhole (flat, = front panel width)",26.0,26.0,0.0
+2XL,S1,Sweep straight across (flat),26.0,26.0,0.0
+2XL,S12,Shoulder slope,1.625,1.625,0.0
+2XL,A2,Across shoulder,22.25,22.25,0.0
+2XL,A3,Front cross 5in from HPS,21.25,21.25,0.0
+2XL,A5,Back cross 5in from HPS,21.25,21.25,0.0
+2XL,A7,Armhole straight,11.25,11.25,0.0
+2XL,N2,Neck width,7.0,7.0,0.0
+2XL,N4,Front neck drop,4.75,4.75,0.0
+2XL,N6,Back neck drop,0.75,0.75,0.0
+2XL,S3,Sleeve length from shoulder seam,9.625,9.625,0.0
+2XL,U1,Underarm seam,5.375,5.375,0.0
+2XL,S6,Sleeve opening (half),7.25,7.2508,0.0008
+2XL,CAP,Sleeve cap half vs armhole seam (ease),12.2456,12.2456,0.0
+2XL,FRONT_CUTLEN,cut length - SA(top) - hem = finished length,32.0,32.0,0.0
+2XL,FRONT_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.374,-0.001
+2XL,FRONT_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+2XL,BACK_CUTLEN,cut length - SA(top) - hem = finished length,32.0,32.0,0.0
+2XL,BACK_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.374,-0.001
+2XL,BACK_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+2XL,SLEEVE_CUTLEN,cut length - SA(top) - hem = finished length,9.625,9.625,0.0
+2XL,SLEEVE_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3707,-0.0043
+2XL,SLEEVE_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+3XL,H2,HPS length,33.0,33.0,0.0
+3XL,C1,"Chest 1in below armhole (flat, = front panel width)",28.0,28.0,0.0
+3XL,S1,Sweep straight across (flat),28.0,28.0,0.0
+3XL,S12,Shoulder slope,1.625,1.625,0.0
+3XL,A2,Across shoulder,23.75,23.75,0.0
+3XL,A3,Front cross 5in from HPS,22.75,22.75,0.0
+3XL,A5,Back cross 5in from HPS,22.75,22.75,0.0
+3XL,A7,Armhole straight,11.75,11.75,0.0
+3XL,N2,Neck width,7.25,7.25,0.0
+3XL,N4,Front neck drop,4.875,4.875,0.0
+3XL,N6,Back neck drop,0.75,0.75,0.0
+3XL,S3,Sleeve length from shoulder seam,10.125,10.125,0.0
+3XL,U1,Underarm seam,5.75,5.75,0.0
+3XL,S6,Sleeve opening (half),7.5,7.5008,0.0008
+3XL,CAP,Sleeve cap half vs armhole seam (ease),12.8078,12.8078,0.0
+3XL,FRONT_CUTLEN,cut length - SA(top) - hem = finished length,33.0,33.0,0.0
+3XL,FRONT_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3715,-0.0035
+3XL,FRONT_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+3XL,BACK_CUTLEN,cut length - SA(top) - hem = finished length,33.0,33.0,0.0
+3XL,BACK_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3715,-0.0035
+3XL,BACK_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+3XL,SLEEVE_CUTLEN,cut length - SA(top) - hem = finished length,10.125,10.125,0.0
+3XL,SLEEVE_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3705,-0.0045
+3XL,SLEEVE_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+4XL,H2,HPS length,34.0,34.0,0.0
+4XL,C1,"Chest 1in below armhole (flat, = front panel width)",30.0,30.0,0.0
+4XL,S1,Sweep straight across (flat),30.0,30.0,0.0
+4XL,S12,Shoulder slope,1.625,1.625,0.0
+4XL,A2,Across shoulder,25.25,25.25,0.0
+4XL,A3,Front cross 5in from HPS,24.25,24.25,0.0
+4XL,A5,Back cross 5in from HPS,24.25,24.25,0.0
+4XL,A7,Armhole straight,12.25,12.25,0.0
+4XL,N2,Neck width,7.5,7.5,0.0
+4XL,N4,Front neck drop,5.0,5.0,0.0
+4XL,N6,Back neck drop,0.75,0.75,0.0
+4XL,S3,Sleeve length from shoulder seam,10.625,10.625,0.0
+4XL,U1,Underarm seam,6.125,6.125,0.0
+4XL,S6,Sleeve opening (half),7.75,7.7508,0.0008
+4XL,CAP,Sleeve cap half vs armhole seam (ease),13.369,13.369,0.0
+4XL,FRONT_CUTLEN,cut length - SA(top) - hem = finished length,34.0,34.0,0.0
+4XL,FRONT_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3736,-0.0014
+4XL,FRONT_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+4XL,BACK_CUTLEN,cut length - SA(top) - hem = finished length,34.0,34.0,0.0
+4XL,BACK_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3736,-0.0014
+4XL,BACK_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+4XL,SLEEVE_CUTLEN,cut length - SA(top) - hem = finished length,10.625,10.625,0.0
+4XL,SLEEVE_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3703,-0.0047
+4XL,SLEEVE_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+5XL,H2,HPS length,35.0,35.0,0.0
+5XL,C1,"Chest 1in below armhole (flat, = front panel width)",32.0,32.0,0.0
+5XL,S1,Sweep straight across (flat),32.0,32.0,0.0
+5XL,S12,Shoulder slope,1.625,1.625,0.0
+5XL,A2,Across shoulder,26.75,26.75,0.0
+5XL,A3,Front cross 5in from HPS,25.75,25.75,0.0
+5XL,A5,Back cross 5in from HPS,25.75,25.75,0.0
+5XL,A7,Armhole straight,12.75,12.75,-0.0
+5XL,N2,Neck width,7.75,7.75,0.0
+5XL,N4,Front neck drop,5.125,5.125,0.0
+5XL,N6,Back neck drop,0.75,0.75,0.0
+5XL,S3,Sleeve length from shoulder seam,11.125,11.125,0.0
+5XL,U1,Underarm seam,6.5,6.5,0.0
+5XL,S6,Sleeve opening (half),8.0,8.0008,0.0008
+5XL,CAP,Sleeve cap half vs armhole seam (ease),13.9292,13.9292,0.0
+5XL,FRONT_CUTLEN,cut length - SA(top) - hem = finished length,35.0,35.0,0.0
+5XL,FRONT_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3731,-0.0019
+5XL,FRONT_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+5XL,BACK_CUTLEN,cut length - SA(top) - hem = finished length,35.0,35.0,0.0
+5XL,BACK_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3731,-0.0019
+5XL,BACK_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+5XL,SLEEVE_CUTLEN,cut length - SA(top) - hem = finished length,11.125,11.125,0.0
+5XL,SLEEVE_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3702,-0.0048
+5XL,SLEEVE_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+6XL,H2,HPS length,36.0,36.0,0.0
+6XL,C1,"Chest 1in below armhole (flat, = front panel width)",34.0,34.0,0.0
+6XL,S1,Sweep straight across (flat),34.0,34.0,0.0
+6XL,S12,Shoulder slope,1.625,1.625,0.0
+6XL,A2,Across shoulder,28.25,28.25,0.0
+6XL,A3,Front cross 5in from HPS,27.25,27.25,0.0
+6XL,A5,Back cross 5in from HPS,27.25,27.25,0.0
+6XL,A7,Armhole straight,13.25,13.25,0.0
+6XL,N2,Neck width,8.0,8.0,0.0
+6XL,N4,Front neck drop,5.25,5.25,0.0
+6XL,N6,Back neck drop,0.75,0.75,0.0
+6XL,S3,Sleeve length from shoulder seam,11.625,11.625,0.0
+6XL,U1,Underarm seam,6.875,6.875,0.0
+6XL,S6,Sleeve opening (half),8.25,8.2508,0.0008
+6XL,CAP,Sleeve cap half vs armhole seam (ease),14.4887,14.4887,0.0
+6XL,FRONT_CUTLEN,cut length - SA(top) - hem = finished length,36.0,36.0,0.0
+6XL,FRONT_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3725,-0.0025
+6XL,FRONT_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+6XL,BACK_CUTLEN,cut length - SA(top) - hem = finished length,36.0,36.0,0.0
+6XL,BACK_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3725,-0.0025
+6XL,BACK_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0
+6XL,SLEEVE_CUTLEN,cut length - SA(top) - hem = finished length,11.625,11.625,0.0
+6XL,SLEEVE_SAMIN,min distance cut line -> seam line (= SA 3/8),0.375,0.3703,-0.0047
+6XL,SLEEVE_HEM,hem allowance (cut hem edge below finished hem),1.0,1.0,0.0

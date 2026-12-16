@@ -1,0 +1,78 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Evermore · Optimizador de Marcadores / Marker Optimizer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f9;color:#1b2430}
+header{background:#1f3a5f;color:#fff;padding:14px 22px}header h1{margin:0;font-size:20px}header small{opacity:.8}
+main{max-width:1250px;margin:0 auto;padding:18px}.tabs button{padding:9px 16px;border:0;background:#dfe6ef;margin-right:6px;border-radius:6px 6px 0 0;cursor:pointer;font-weight:600}
+.tabs button.on{background:#fff}.card{background:#fff;border-radius:0 8px 8px 8px;padding:18px;box-shadow:0 1px 3px #0001}
+label{display:inline-block;margin:6px 14px 6px 0;font-size:13px}input,select{padding:5px 7px;border:1px solid #c5cfdb;border-radius:5px;width:110px}
+input[type=file]{width:auto}.sizes input{width:70px}button.go{background:#2c7be5;color:#fff;border:0;padding:10px 20px;border-radius:6px;font-weight:700;cursor:pointer}
+table{border-collapse:collapse;font-size:13px;margin:8px 0}td,th{border:1px solid #d8dee6;padding:4px 8px;text-align:right}th{background:#eef2f7}
+td:first-child,th:first-child{text-align:left}.ok{color:#137333;font-weight:700}.bad{color:#b3261e;font-weight:700}
+pre{background:#0f1720;color:#cfe3ff;padding:10px;border-radius:6px;max-height:220px;overflow:auto;font-size:12px}
+img{max-width:100%;border:1px solid #ddd;margin:6px 0}.files a{margin-right:12px}.grid2{display:grid;grid-template-columns:1fr;gap:10px}
+</style></head><body>
+<header><h1>Evermore · Optimizador de Marcadores / Marker Optimizer</h1><small>Motor de anidado / nesting engine: sparrow (jagua-rs) · archivos HPGL 1:1 (40 unid/mm) + DXF</small></header>
+<main>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">1 · Subir marcador / Upload marker</button><button id="t2" onclick="tab(2)">2 · Demanda / Production demand</button></div>
+<div class="card" id="p1">
+ <p>Suba un marcador manual o de TUKAmark (.plt/.hpgl/.hpg/.spl o .dxf). El programa calcula su largo y eficiencia, lo re-anida y muestra el ahorro. / Upload a manual or TUKAmark marker; the program measures it, re-nests the same pieces and shows the saving.</p>
+ <label>Archivo / File <input type="file" id="f"></label>
+ <label>Ancho útil / Cuttable width (in, 0 = auto) <input id="uw" value="0"></label>
+ <label>Ancho total / Full width (in) <input id="ufw" value="0"></label>
+ <label>Rotación / Rotation <select id="ur"><option value="0,180">0° / 180°</option><option value="0">0° solamente / only</option></select></label>
+ <label>Separación / Gap (mm) <input id="ug" value="0"></label>
+ <label>Tiempo / Time budget (s) <input id="ut" value="120"></label>
+ <label>g/m² <input id="ugsm" value="145"></label>
+ <br><button class="go" onclick="up()">Optimizar / Optimize</button>
+</div>
+<div class="card" id="p2" style="display:none">
+ <p>Ingrese la demanda por talla. El programa elige proporciones y capas (plan de corte), anida cada marcador y reporta eficiencia, largo, yardas, m² y kg. / Enter demand per size; the program plans ratios and plies, nests every marker and reports efficiency, length, yards, m² and kg.</p>
+ <label>Piezas / Pieces <select id="dps" style="width:330px"><option value="real">EVM-6210 reales (TUKAcad, del HPGL) / real</option><option value="drafted">EVM-6210 dibujadas de la ficha / drafted (fallback)</option></select></label>
+ <div class="sizes" id="sz"></div>
+ <label>Ancho útil / Cuttable (in) <input id="dw" value="72"></label><label>Ancho total / Full (in) <input id="dfw" value="74"></label>
+ <label>g/m² <input id="dgsm" value="145"></label><label>Mesa máx. / Max table (m) <input id="dl" value="11"></label>
+ <label>Capas máx. / Max plies <input id="dp" value="60"></label><label>Sobrecorte máx. / Max over-cut % <input id="dov" value="2"></label>
+ <label>Bajo corte máx. / Max under-cut % <input id="dun" value="0"></label>
+ <label>Rotación / Rotation <select id="dr"><option value="0,180">0° / 180°</option><option value="0">0° solamente / only</option></select></label>
+ <label>Separación / Gap (mm) <input id="dg" value="0"></label><label>Tiempo por marcador / Time per marker (s) <input id="dt" value="180"></label>
+ <label>Meta eficiencia / Target % <input id="dte" value="90"></label>
+ <br><button class="go" onclick="dem()">Planear y anidar / Plan &amp; nest</button>
+</div>
+<h3>Estado / Status</h3><div id="st">—</div><pre id="log"></pre><div id="res"></div>
+</main>
+<script>
+const SZ=["XS","S","M","L","XL","2XL","3XL","4XL","5XL","6XL"],DEF={XS:200,S:600,M:1800,L:1800,XL:1500,"2XL":800,"3XL":300};
+document.getElementById('sz').innerHTML=SZ.map(s=>`<label>${s} <input id="q_${s}" value="${DEF[s]||0}"></label>`).join('');
+function tab(n){[1,2].forEach(i=>{document.getElementById('p'+i).style.display=i==n?'':'none';document.getElementById('t'+i).className=i==n?'on':''})}
+const v=id=>document.getElementById(id).value; let J=null,T=null;
+async function up(){const fd=new FormData();const f=document.getElementById('f').files[0];if(!f){alert('Seleccione archivo / choose a file');return}
+ fd.append('file',f);fd.append('width_in',v('uw'));fd.append('full_width_in',v('ufw'));fd.append('rotation',v('ur'));fd.append('gap_mm',v('ug'));fd.append('seconds',v('ut'));fd.append('gsm',v('ugsm'));
+ const r=await (await fetch('/api/upload',{method:'POST',body:fd})).json();watch(r.job)}
+async function dem(){const d={};SZ.forEach(s=>{const q=+v('q_'+s);if(q>0)d[s]=q});
+ const b={pieces:v('dps'),demand:d,width_in:v('dw'),full_width_in:v('dfw'),gsm:v('dgsm'),lmax_m:v('dl'),pmax:v('dp'),over_pct:v('dov'),under_pct:v('dun'),rotation:v('dr'),gap_mm:v('dg'),seconds:v('dt'),target_eff:v('dte')};
+ const r=await (await fetch('/api/demand',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})).json();watch(r.job)}
+function watch(j){J=j;clearInterval(T);T=setInterval(poll,2000);poll()}
+const fl=(p)=>`/files/${J}/${p.split('/').pop()}`;
+async function poll(){const s=await (await fetch('/api/jobs/'+J)).json();document.getElementById('st').innerHTML=`Trabajo / Job <b>${s.id}</b>: <b>${s.status}</b>`;
+ document.getElementById('log').textContent=s.log.join('\n')+(s.error?'\nERROR: '+s.error:'');
+ if(s.status=='done'||s.status=='error'){clearInterval(T);if(s.result)show(s.kind,s.result)}}
+function show(k,r){let h='';
+ if(k=='upload'){const m=r.manual,o=r.optimized;
+  h=`<table><tr><th>Concepto / Item</th><th>Manual / Uploaded</th><th>Optimizado / Optimized</th></tr>
+  <tr><td>Ancho / Width (in)</td><td>${(m.width_mm/25.4).toFixed(3)}</td><td>${(o.width_mm/25.4).toFixed(3)}</td></tr>
+  <tr><td>Largo / Length (in)</td><td>${m.length_in.toFixed(3)}</td><td>${o.length_in.toFixed(3)}</td></tr>
+  <tr><td>Eficiencia / Efficiency</td><td>${(m.efficiency*100).toFixed(2)}%</td><td>${(o.efficiency*100).toFixed(2)}%</td></tr>
+  <tr><td>Piezas / Pieces</td><td>${m.n_pieces}</td><td>${o.n_pieces}</td></tr>
+  <tr><td>Tela ahorrada / Fabric saved</td><td></td><td class="${r.fabric_saved_pct>0?'ok':'bad'}">${r.fabric_saved_pct.toFixed(2)}%</td></tr>
+  <tr><td>Verificado / Verified (overlap, HPGL 1:1)</td><td></td><td class="${o.verified&&o.hpgl_verify.ok?'ok':'bad'}">${o.verified&&o.hpgl_verify.ok?'SI / YES':'NO'}</td></tr></table>
+  <div class="files">Descargas / Downloads: <a href="${fl(r.files.plt)}">HPGL .plt</a><a href="${fl(r.files.plt_lb)}">HPGL (LB text)</a><a href="${fl(r.files.dxf)}">DXF</a><a href="${fl(r.files.svg)}">SVG</a><a href="/files/${J}/comparison.csv">CSV</a><a href="/files/${J}/comparison.pdf">PDF</a></div>
+  <div class="grid2"><div><b>Manual</b><img src="/files/${J}/manual.png"></div><div><b>Optimizado / Optimized</b><img src="${fl(r.files.png)}"></div></div>`}
+ else{const t=r.totals;h=`<table><tr><th>Marcador</th><th>Proporción / Ratio</th><th>Capas / Plies</th><th>Tendidos / Lays</th><th>Largo m</th><th>Largo yd</th><th>Eficiencia</th><th>Tela yd</th><th>Tela kg</th><th>Prendas</th><th>Archivos / Files</th></tr>`+
+  r.markers.map(m=>`<tr><td>${m.marker}</td><td>${m.ratio}</td><td>${m.plies_total}</td><td>${m.lays.join('+')}</td><td>${m.length_m.toFixed(3)}</td><td>${m.length_yd.toFixed(3)}</td><td class="${m.meets_target?'ok':'bad'}">${m.efficiency_pct.toFixed(2)}%</td><td>${m.fabric_yd.toFixed(1)}</td><td>${m.fabric_kg_full.toFixed(1)}</td><td>${m.garments}</td><td><a href="${fl(m.files.plt)}">plt</a> <a href="${fl(m.files.dxf)}">dxf</a> <a href="${fl(m.files.png)}">png</a></td></tr>`).join('')+
+  `<tr><th>TOTAL</th><th></th><th></th><th></th><th></th><th></th><th>${t.weighted_efficiency_pct.toFixed(2)}%</th><th>${t.fabric_yd.toFixed(1)}</th><th>${t.fabric_kg_full.toFixed(1)}</th><th>${t.garments}</th><th></th></tr></table>
+  <p>kg/prenda / per garment: <b>${t.kg_per_garment.toFixed(4)}</b> · yd/prenda: <b>${t.yd_per_garment.toFixed(4)}</b> · <a href="/files/${J}/cut_plan.csv">CSV</a> · <a href="/files/${J}/cut_plan.pdf">PDF</a></p>
+  <table><tr><th>Talla</th><th>Demanda</th><th>Corte</th></tr>${Object.keys(r.demand).map(s=>`<tr><td>${s}</td><td>${r.demand[s]}</td><td>${r.cut[s]}</td></tr>`).join('')}</table>`+
+  r.markers.map(m=>`<div><b>${m.marker}</b> ${m.ratio}<img src="${fl(m.files.png)}"></div>`).join('')}
+ document.getElementById('res').innerHTML=h}
+</script></body></html>
