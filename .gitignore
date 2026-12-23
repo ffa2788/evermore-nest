@@ -7,4 +7,6 @@ __pycache__/
 *.log
 .venv/
 app/data/jobs/
+app/data/library/
+engine-src/sparrow/
 .vercel/

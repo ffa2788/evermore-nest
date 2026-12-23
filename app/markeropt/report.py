@@ -39,7 +39,7 @@ def cutplan_report(out, outdir, style):
     el = [Paragraph(f"Plan de corte / Cut plan — {style}", ST["Title"]),
           Paragraph(f"Generado / Generated: {datetime.datetime.now():%Y-%m-%d %H:%M} (hora local / local time). "
                     f"Ancho útil / Cuttable width {st['width_in']} in; ancho total / full width {st['full_width_in']} in; {st['gsm']} g/m²; "
-                    f"mesa / table {st.get('table_m', '—')} m; marcador máx. / max marker {st['lmax_m']} m; capas máx. / max plies {st['pmax']}; sobrecorte máx. / max over-cut {st['over_pct']}%; "
+                    f"mesa / table {st.get('table_m', '—')} m; marcador máx. / max marker {st['lmax_m']} m; capas máx. por tendido / max plies per spread {st['pmax']}; sobrecorte máx. / max over-cut {st['over_pct']}%; "
                     f"rotación / rotation {st.get('base_rotations', st['rotations'])}; inclinación / tilt ±{st.get('tilt_deg', 0):g}°; separación / gap {st['gap_mm']} mm.", ST["Normal"]), Spacer(1, 8)]
     el.append(_tbl([[h.replace(" / ", "\n") for h in hdr[:12]]] + [[r["marker"], r["ratio"], r["bundles"], r["plies_total"], "+".join(map(str, r["lays"])),
                f"{r['length_m']:.3f}", f"{r['length_yd']:.3f}", f"{r['efficiency_pct']:.2f}", f"{r['fabric_yd']:.1f}", f"{r['fabric_m2_full']:.1f}",

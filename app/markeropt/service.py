@@ -89,6 +89,7 @@ def demand_plan(pieceset, demand, outdir, width_in, full_width_in, gsm=145.0, lm
                 parallel=4, workers=2, target_eff=0.90, log=print, style="EVM-6210", tilt_deg=0, max_bundles=30, table_m=24.0,
                 budget_s=None, min_plies=5, use_library=True, mpo=None):
     """lmax_m = max MARKER length (shorter than the table so the plant can spread one lay while cutting another); table_m = info.
+    pmax = max plies in one spread (tendido), not a cap on a marker: the same marker may be repeated across several spreads.
     budget_s: total wall-clock budget for the whole job (probes + planning + nesting + exports). Per-marker time is then scaled by plies.
     If None, every marker gets `seconds` (old behaviour). over_pct = overcut tolerance per size (%); min_plies avoids tiny remainder markers."""
     from . import library
@@ -109,9 +110,12 @@ def demand_plan(pieceset, demand, outdir, width_in, full_width_in, gsm=145.0, lm
     mean_a = sum(demand[s] * areas[s] for s in demand) / sum(demand.values())
     Bguess = max(2, int(Lmax * W * 0.88 // mean_a))
     if max_bundles: Bguess = max(2, min(Bguess, int(max_bundles)))   # garments per marker cap (default 30 = 2.5 dozen)
-    log(f"table {table_m} m, max marker length {lmax_m} m, max plies {pmax}, marker cap {Bguess} garments, overcut tolerance {over_pct}%, min plies per marker {min_plies}")
+    log(f"table {table_m} m, max marker length {lmax_m} m, max plies per spread {pmax}, marker cap {Bguess} garments, overcut tolerance {over_pct}%, min plies per marker {min_plies}")
     for b in sorted({2, max(2, Bguess // 2), Bguess}):
         probes.append(cutplan.proportional(b, demand))
+    red, _g = cutplan.reduced_ratio(demand)
+    if red and 0 < sum(red.values()) <= Bguess and red not in probes:
+        probes.append(red)   # measure the exact order ratio so a repeated single scale is scored fairly
     def nest(args):
         r, secs, nm = args[:3]
         wb = None; how = "cold"
@@ -148,28 +152,58 @@ def demand_plan(pieceset, demand, outdir, width_in, full_width_in, gsm=145.0, lm
         extra = library.neighbours(lib, list(demand), Bguess + 4) if lib else []
         sol = cutplan.solve(demand, pieceset, W, Lmax, pmax, eff_fn, over_pct, under_pct, max_bundles=maxb, extra_ratios=extra, min_plies=min_plies, is_measured=measured)
         log(f"plan iteration {it+1}: {len(sol['markers'])} markers, cut {sol['cut']} ({sol['status']}, {sol['n_candidates']} candidates, min plies {sol['min_plies']})")
-        ms = sol["markers"]; keys = [library.ratio_key(m["ratio"]) for m in ms]
-        new = [k for k in range(len(ms)) if keys[k] not in cache or cache[keys[k]][0]["length_mm"] > Lmax]
-        secs = {}
+        alt = sol.get("single_scale")
+        plans = [sol["markers"]]
+        if alt and [library.ratio_key(m["ratio"]) for m in alt] != [library.ratio_key(m["ratio"]) for m in sol["markers"]]:
+            plans.append(alt)
+            log(f"  also evaluating single repeated scale {library.ratio_key(alt[0]['ratio'])} x {alt[0]['total_plies']} plies in spreads {'+'.join(map(str, alt[0]['lays']))}")
+        # Nest every marker that either plan needs, then keep the plan with lower real fabric (ties: fewer markers).
+        need = []
+        seen_keys = set()
+        for plan in plans:
+            for m in plan:
+                k = library.ratio_key(m["ratio"])
+                if k not in seen_keys:
+                    seen_keys.add(k); need.append(m)
+        new_ms = [m for m in need if library.ratio_key(m["ratio"]) not in cache or cache[library.ratio_key(m["ratio"])][0]["length_mm"] > Lmax]
+        secs_list = []
         if budget_s:
-            avail = budget_s - (time.time() - t_job) - (25 + 10 * len(ms))          # keep time for verification + exports
-            avail *= 0.8 if it == 0 else 1.0                                       # keep a reserve in case a marker comes out longer than the limit
-            for k, t_ in zip(new, _allocate([ms[k] for k in new], max(45.0, avail), parallel) if new else []): secs[k] = t_
+            avail = budget_s - (time.time() - t_job) - (25 + 10 * len(need))
+            avail *= 0.8 if it == 0 else 1.0
+            secs_list = _allocate(new_ms, max(45.0, avail), parallel) if new_ms else []
         else:
-            for k in new: secs[k] = seconds
-        for k, m in enumerate(ms):
-            e_, src = library.estimate(lib, m["ratio"], base_fn(m["bundles"])); m["planned_eff"] = e_; m["planned_src"] = src; m["secs"] = secs.get(k)
-            log(f"  M{k+1}: {sum(m['ratio'].values())} garments x {m['total_plies']} plies, planned eff {e_*100:.2f}% ({src}), " + (f"time {secs[k]}s" if k in secs else "already nested"))
-        jobs = {k: (ms[k]["ratio"], secs[k], f"i{it}M{k+1}") for k in new}
-        order = sorted(new, key=lambda k: -jobs[k][1])                              # longest first
-        with ThreadPoolExecutor(parallel) as ex_: done = list(ex_.map(lambda k: nest(jobs[k]), order))
-        for k, rr in zip(order, done): cache[keys[k]] = rr
-        nested = []
-        for k in range(len(ms)):
-            res, pls = cache[keys[k]]; res = dict(res); res["name"] = f"M{k+1}"; nested.append((res, pls))
-        for k in new:
-            try: library.save(style, width_in, ms[k]["ratio"], nested[k][0], nested[k][1], rotations, gap_mm, tilt_deg)
+            secs_list = [seconds] * len(new_ms)
+        jobs = []
+        for m, t_ in zip(new_ms, secs_list):
+            e_, src = library.estimate(lib, m["ratio"], base_fn(m["bundles"])); m["planned_eff"] = e_; m["planned_src"] = src; m["secs"] = t_
+            log(f"  nest {library.ratio_key(m['ratio'])}: {m['bundles']} garments x {m['total_plies']} plies in {len(m['lays'])} spread(s) {'+'.join(map(str, m['lays']))}, planned eff {e_*100:.2f}% ({src}), time {t_}s")
+            jobs.append((m["ratio"], t_, f"i{it}-{library.ratio_key(m['ratio'])}"))
+        order = sorted(range(len(jobs)), key=lambda i: -jobs[i][1])
+        with ThreadPoolExecutor(parallel) as ex_:
+            done = list(ex_.map(lambda i: nest(jobs[i]), order))
+        for i, rr in zip(order, done):
+            cache[library.ratio_key(new_ms[i]["ratio"])] = rr
+            try: library.save(style, width_in, new_ms[i]["ratio"], rr[0], rr[1], rotations, gap_mm, tilt_deg)
             except Exception as e: log(f"library save failed: {e}")
+        def realise(plan):
+            nested = []
+            for k, m in enumerate(plan):
+                res, pls = cache[library.ratio_key(m["ratio"])]
+                res = dict(res); res["name"] = f"M{k+1}"; nested.append((res, pls))
+            fabric = sum(nested[k][0]["length_mm"] * plan[k]["total_plies"] for k in range(len(plan)))
+            eff = sum(nested[k][0]["efficiency"] * nested[k][0]["length_mm"] * plan[k]["total_plies"] for k in range(len(plan))) / max(fabric, 1e-9)
+            return nested, fabric, eff
+        best_plan, best_nested, best_fab, best_eff = None, None, None, None
+        for plan in plans:
+            nested, fabric, eff = realise(plan)
+            too_long = any(res["length_mm"] > Lmax for res, _ in nested)
+            log(f"  candidate plan: {len(plan)} marker(s), real fabric {fabric/1000:.3f} m, weighted eff {eff*100:.2f}%" + (" [marker longer than limit]" if too_long else ""))
+            if too_long and best_plan is not None: continue
+            if best_plan is None or cutplan.prefer_real_plan(fabric, plan, eff, best_fab, best_plan, best_eff, demand, min_plies):
+                best_plan, best_nested, best_fab, best_eff = plan, nested, fabric, eff
+        sol = dict(sol, markers=best_plan, cut={s: sum(m["ratio"].get(s, 0) * m["total_plies"] for m in best_plan) for s in demand})
+        nested = best_nested
+        log(f"  selected {len(best_plan)} marker(s), real fabric {best_fab/1000:.3f} m, weighted eff {best_eff*100:.2f}%")
         too_long = [res for res, _ in nested if res["length_mm"] > Lmax]
         final = (sol, nested)
         if not too_long: break
@@ -182,7 +216,7 @@ def demand_plan(pieceset, demand, outdir, width_in, full_width_in, gsm=145.0, lm
     for k, (m, (res, pls)) in enumerate(zip(sol["markers"], nested)):
         marker.metrics_kg(res, gsm, full_width_in * IN)
         ratio_s = " ".join(f"{s}:{v}" for s, v in m["ratio"].items())
-        title = f"{style} M{k+1} | {ratio_s} | W {width_in}in | eff {res['efficiency']*100:.2f}% | plies {m['total_plies']} in {len(m['lays'])} lay(s)"
+        title = f"{style} M{k+1} | {ratio_s} | W {width_in}in | eff {res['efficiency']*100:.2f}% | plies {m['total_plies']} in {len(m['lays'])} spread(s) {'+'.join(map(str, m['lays']))}"
         files = marker.write_outputs(res, pls, outdir, title)
         if mpo and files.get("dxf"):   # MPO as DXF header metadata only (custom drawing property); nothing added to the .plt
             try:
