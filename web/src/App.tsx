@@ -259,16 +259,16 @@ function DemandPage({ t, live, demo, lang }: { t: T; live: boolean; demo: Demo |
 
 function PlanTable({ t, rows, totals }: { t: T; rows: any[]; totals: any }) {
   return <div className="tablewrap"><table>
-    <thead><tr><th>{t('marker')}</th><th>{t('ratio')}</th><th>{t('plies')}</th><th>{t('lengthM')}</th><th>{t('eff')}</th><th>{t('yards')}</th><th>{t('kg')}</th><th>{t('garments')}</th></tr></thead>
-    <tbody>{rows.map((r, i) => <tr key={i}><td><b>{r.marker}</b>{r.tag && <> <span className="tag warn">{r.tag}</span></>}</td><td>{r.ratio}</td><td>{r.plies ?? '—'}</td><td>{f(r.length_m, 3)}</td><td>{f(r.eff)}%</td><td>{f(r.yards, 2)}</td><td>{r.kg == null ? '—' : f(r.kg, 2)}</td><td>{r.garments}</td></tr>)}</tbody>
-    {totals && <tfoot><tr><td colSpan={3}>{t('total')}</td><td>{f(totals.m, 2)}</td><td>{f(totals.eff)}%</td><td>{f(totals.yd, 2)}</td><td>{totals.kg == null ? '—' : f(totals.kg, 2)}</td><td>{totals.g}</td></tr>
-      <tr><td colSpan={8} className="kgg">{t('kgGarment')}: <b>{totals.kgg == null ? '—' : f(totals.kgg, 4)}</b> · {t('ydGarment')}: <b>{f(totals.yd / totals.g, 4)}</b></td></tr></tfoot>}
+    <thead><tr><th>{t('marker')}</th><th>{t('ratio')}</th><th>{t('plies')}</th><th>{t('spreads')}</th><th>{t('lengthM')}</th><th>{t('eff')}</th><th>{t('yards')}</th><th>{t('kg')}</th><th>{t('garments')}</th></tr></thead>
+    <tbody>{rows.map((r, i) => <tr key={i}><td><b>{r.marker}</b>{r.tag && <> <span className="tag warn">{r.tag}</span></>}</td><td>{r.ratio}</td><td>{r.plies ?? '—'}</td><td>{r.spreads ?? '—'}</td><td>{f(r.length_m, 3)}</td><td>{f(r.eff)}%</td><td>{f(r.yards, 2)}</td><td>{r.kg == null ? '—' : f(r.kg, 2)}</td><td>{r.garments}</td></tr>)}</tbody>
+    {totals && <tfoot><tr><td colSpan={4}>{t('total')}</td><td>{f(totals.m, 2)}</td><td>{f(totals.eff)}%</td><td>{f(totals.yd, 2)}</td><td>{totals.kg == null ? '—' : f(totals.kg, 2)}</td><td>{totals.g}</td></tr>
+      <tr><td colSpan={9} className="kgg">{t('kgGarment')}: <b>{totals.kgg == null ? '—' : f(totals.kgg, 4)}</b> · {t('ydGarment')}: <b>{f(totals.yd / totals.g, 4)}</b></td></tr></tfoot>}
   </table></div>
 }
 
 function LivePlan({ t, job, lang }: { t: T; job: any; lang: Lang }) {
   const r = job.result, jid = job.id
-  const rows = r.markers.map((m: any) => ({ marker: m.marker, tag: m.tilt_deg ? `${t('tiltMax')} ${f(m.tilt_max_abs_deg, 1)}°` : (m.start && m.start !== 'cold' ? (m.start === 'library' ? t('fromLibrary') : t('fromNear')) : undefined), ratio: m.ratio, plies: m.plies_total, length_m: m.length_m, eff: m.efficiency_pct, yards: m.fabric_yd, kg: m.fabric_kg_full, garments: m.garments }))
+  const rows = r.markers.map((m: any) => ({ marker: m.marker, tag: m.tilt_deg ? `${t('tiltMax')} ${f(m.tilt_max_abs_deg, 1)}°` : (m.start && m.start !== 'cold' ? (m.start === 'library' ? t('fromLibrary') : t('fromNear')) : undefined), ratio: m.ratio, plies: m.plies_total, spreads: Array.isArray(m.lays) ? m.lays.join('+') : '—', length_m: m.length_m, eff: m.efficiency_pct, yards: m.fabric_yd, kg: m.fabric_kg_full, garments: m.garments }))
   const T = r.totals
   const mpo = r.mpo || job.params?.mpo
   return <section className="card"><h2>{t('cutPlan')}{mpo && <span className="mpotag">MPO # {mpo}</span>}</h2>
@@ -290,8 +290,8 @@ function DemoPlan({ t, demo }: { t: T; demo: Demo }) {
     {['72', '70'].map(w => { const d = demo.widths[w], e = d.engine_best
       const kg = (len_in: number) => len_in * 0.0254 * (+w + 2) * 0.0254 * 0.145
       const rows = [
-        { marker: `TUKAmark ${w}"`, ratio, plies: 1, length_m: d.tuka.length_in * 0.0254, eff: d.tuka.eff, yards: d.tuka.length_in / 36, kg: kg(d.tuka.length_in), garments: demo.garments },
-        { marker: `${t('engine')} ${w}"`, ratio, plies: 1, length_m: e.length_in * 0.0254, eff: e.eff, yards: e.length_in / 36, kg: kg(e.length_in), garments: demo.garments }]
+        { marker: `TUKAmark ${w}"`, ratio, plies: 1, spreads: '1', length_m: d.tuka.length_in * 0.0254, eff: d.tuka.eff, yards: d.tuka.length_in / 36, kg: kg(d.tuka.length_in), garments: demo.garments },
+        { marker: `${t('engine')} ${w}"`, ratio, plies: 1, spreads: '1', length_m: e.length_in * 0.0254, eff: e.eff, yards: e.length_in / 36, kg: kg(e.length_in), garments: demo.garments }]
       return <div key={w} className="mk"><h3>{w}" · {t('styleRatio')}: {ratio}</h3>
         <PlanTable t={t} rows={rows} totals={null} />
         <p className="muted small">{t('kgNote').replace('{w}', String(+w + 2))} · {t('kgGarment')}: TUKAmark {f(kg(d.tuka.length_in) / demo.garments, 4)} · {t('engine')} {f(kg(e.length_in) / demo.garments, 4)}</p>
